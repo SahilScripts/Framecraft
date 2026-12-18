@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-design="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b1d">
+  <title>Framecraft Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/designs/studio.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/profile-grid.css">
+  <script src="/gallery.js" type="module"></script>
+  <script src="/profile-grid.js" type="module"></script>
+  <script src="/video.js" type="module"></script>
+  <script src="/eraser.js" type="module"></script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <a class="studio-brand" href="#studio">Framecraft<span>Studio</span></a>
+      <nav aria-label="Studio navigation">
+        <a href="#studio" data-view="studio">Home</a>
+        <a href="#gallery" data-view="gallery">Image gallery</a>
+        <a href="#downloader" data-view="downloader">Downloader</a>
+        <a href="#redesign" data-view="redesign">Redesigner</a>
+        <a href="#profile-grid" data-view="profile-grid">Profile Grid</a>
+        <a href="#erase" data-view="erase">Image eraser</a>
+        <a href="#video" data-view="video">Video eraser</a>
+      </nav>
+    </header>
+    <section id="studio" data-page>
+      <header class="studio-heading">
+        <h1>Creator studio<span>.</span></h1>
+        <p>Download media, redesign thumbnails, frame Reel covers, and clear text from images or video.</p>
+      </header>
+      <div class="tool-directory">
+        <a class="launch-card launch-instagram" href="#downloader">
+          <div class="tool-art"><img alt="" src="/assets/diorama.webp"></div>
+          <div class="launch-copy"><h2>Media Downloader</h2><p>Save YouTube videos, Instagram posts, and cover images.</p></div>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="launch-card launch-redesign" href="#redesign">
+          <div class="tool-art"><img alt="" src="/assets/alpine.webp"><span class="translation" lang="hi">ऊँची उड़ान</span></div>
+          <div class="launch-copy"><h2>Thumbnail Redesigner</h2><p>Replace thumbnail text in another language.</p></div>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="launch-card launch-profile-grid" href="#profile-grid">
+          <div class="tool-art"><img alt="" src="/designs/media/6-clean.webp"></div>
+          <div class="launch-copy"><h2>Profile Grid</h2><p>Frame a Reel cover for the Instagram profile grid.</p></div>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="launch-card launch-erase" href="#erase">
+          <div class="tool-art"><img alt="" src="/assets/paper.webp"></div>
+          <div class="launch-copy"><h2>Image Eraser</h2><p>Remove lettering from a still image.</p></div>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="launch-card launch-video" href="#video">
+          <div class="tool-art"><img alt="" src="/designs/media/7-clean.webp"></div>
+          <div class="launch-copy"><h2>Video Eraser</h2><p>Remove captions across a time range.</p></div>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="launch-card launch-gallery" href="#gallery">
+          <div class="tool-art"><img alt="" src="https://static.sadhguru.org/d/46272/1633154935-1633154934528.jpg?w=640"></div>
+          <div class="launch-copy"><h2>Image Gallery</h2><p>Search Isha photographs by subject, scene, or article.</p></div>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="gallery" data-page hidden>
+      <header class="studio-heading"><h1>Image gallery<span>.</span></h1><p>Search the Isha image collection by description, subject, or article title.</p></header>
+      <form id="gallery-search" class="gallery-search" role="search">
+        <label>Image description<input type="search" id="gallery-query" placeholder="People meditating on grass" maxlength="300"></label>
+        <label>Source<select id="gallery-kind">
+          <option value="all" selected>All sources</option>
+          <option value="">Photographs and artwork</option>
+          <option>Article</option><option>Photo story</option><option>Quotes</option>
+          <option>Video</option><option>Site</option><option>Design asset</option>
+        </select></label>
+        <button class="primary">Search images</button>
+      </form>
+      <p class="gallery-status" role="status" id="gallery-status"></p>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <button class="secondary" id="gallery-more" hidden>Load more images</button>
+      <details class="gallery-coverage"><summary>Collection coverage</summary><p id="gallery-coverage"></p></details>
+      <dialog id="gallery-detail"><button class="secondary gallery-close" type="button" aria-label="Close image details">Close</button>
+        <img id="gallery-large" alt=""><div class="gallery-caption"><p id="gallery-meta"></p><h2 id="gallery-title"></h2>
+        <p id="gallery-description"></p><p id="gallery-tags"></p><div class="gallery-actions"><a id="gallery-save" class="primary">Download original</a>
+        <a id="gallery-original" class="secondary" target="_blank" rel="noopener noreferrer">Open original ↗</a>
+        <a id="gallery-page" target="_blank" rel="noopener noreferrer">Source page ↗</a></div></div>
+      </dialog>
+    </section>
+    <section id="downloader" data-page hidden>
+      <div class="intro tool-intro">
+        <h1>Media Downloader<span>.</span></h1>
+        <p>Download YouTube videos and Shorts, Instagram posts and Reels, or thumbnails from YouTube, Instagram, and Facebook.</p>
+      </div>
+      <div class="download-layout">
+        <form id="download-form" class="surface download-form">
+          <div class="card-heading"><span class="icon-tile"><i data-icon="download"></i></span><h2>Get media</h2></div>
+          <label for="download-url">Post or video link</label>
+          <div class="link-field"><i data-icon="link"></i><input id="download-url" placeholder="Paste a YouTube, Instagram, or Facebook link" required autocomplete="off" spellcheck="false" inputmode="url"><button type="button" id="paste-link" class="text-button">Paste</button></div>
+          <div class="download-actions">
+            <button class="primary" id="fetch-media" type="submit" value="media"><i data-icon="download"></i><span id="fetch-label">Fetch media</span></button>
+            <button class="secondary" id="fetch-thumbnail" type="submit" value="thumbnail"><i data-icon="image"></i> Fetch thumbnail</button>
+          </div>
+          <p class="message" id="download-message" role="status"></p>
+          <div id="media-results" class="media-results" hidden></div>
+        </form>
+        <aside class="surface quality-card">
+          <img class="download-art" src="/assets/diorama.webp" alt="">
+          <h2>Download quality</h2>
+          <p>Thumbnails keep their published dimensions. Media downloads support up to 320 MB per request.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="profile-grid" data-page hidden>
+      <div class="intro tool-intro">
+        <h1>Profile Grid<span>.</span></h1>
+        <p>Keep faces and titles inside the Instagram grid when you publish a Reel through Metricool.</p>
+      </div>
+      <div class="editor-grid">
+        <section class="surface edit-surface" aria-label="Cover previews">
+          <div class="surface-toolbar">
+            <label class="secondary file-button"><i data-icon="upload"></i><span id="pg-file-label">Choose cover</span><input id="pg-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <span id="pg-file-info"></span>
+            <button class="text-button" id="pg-clear" type="button" hidden>Clear</button>
+          </div>
+          <div class="drop-zone" id="pg-drop">
+            <label class="pg-empty" id="pg-empty" for="pg-file">
+              <span class="pg-empty-frame" aria-hidden="true"></span>
+              <strong>Drop your cover here</strong>
+              <span>JPG, PNG or WebP</span>
+            </label>
+            <div class="pg-previews" id="pg-previews" hidden>
+              <div class="segmented pg-views" role="group" aria-label="Cover view">
+                <button type="button" data-pg-view="grid" aria-controls="pg-grid-frame" aria-pressed="true">Profile grid <span>3:4</span></button>
+                <button type="button" data-pg-view="cover" aria-controls="pg-cover-frame" aria-pressed="false">Reel cover <span>9:16</span></button>
+              </div>
+              <div class="pg-frame" id="pg-grid-frame">
+                <canvas id="pg-grid" width="540" height="720" tabindex="0" aria-label="Adjust profile grid crop" aria-describedby="pg-preview-hint"></canvas>
+              </div>
+              <div class="pg-frame" id="pg-cover-frame" hidden>
+                <canvas id="pg-cover" width="1080" height="1920" tabindex="0" aria-label="Full Reel cover" aria-describedby="pg-preview-hint"></canvas>
+              </div>
+            </div>
+          </div>
+          <p class="pg-hint" id="pg-preview-hint" hidden>Drag to reposition. Pinch or scroll to zoom. Use the arrow keys for small adjustments.</p>
+          <p class="message" id="pg-status" role="status"></p>
+        </section>
+        <aside class="surface inspector" aria-labelledby="pg-framing">
+          <h2 id="pg-framing">Framing</h2>
+          <fieldset id="pg-controls" aria-labelledby="pg-framing" disabled>
+            <div class="pg-presets">
+              <button class="secondary" id="pg-fill" type="button">Fill cover</button>
+              <button class="secondary" id="pg-fit" type="button">Fit whole image</button>
+            </div>
+            <div class="pg-control">
+              <label for="pg-zoom">Zoom</label><output for="pg-zoom">100%</output>
+              <input id="pg-zoom" type="range" min="1" max="300" step="any" value="100">
+            </div>
+            <details class="pg-position">
+              <summary>Position</summary>
+              <div class="pg-control">
+                <label for="pg-horizontal">Horizontal position</label><output for="pg-horizontal">0 px</output>
+                <input id="pg-horizontal" type="range" min="0" max="0" value="0">
+              </div>
+              <div class="pg-control">
+                <label for="pg-vertical">Vertical position</label><output for="pg-vertical">0 px</output>
+                <input id="pg-vertical" type="range" min="0" max="0" value="0">
+              </div>
+            </details>
+            <div class="pg-export">
+              <button class="primary wide" id="pg-save" type="button"><i data-icon="download"></i>Download cover JPG</button>
+              <p>1080 × 1920 · Choose this file in Metricool’s <strong>Upload video thumbnail</strong> option.</p>
+              <p id="pg-edges" hidden>At this crop, exposed edges on the full Reel cover are solid black.</p>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+    </section>
+    <section id="erase-workspace" data-page hidden>
+      <div class="intro tool-intro"><h1>Text Remover<span>.</span></h1><p>Remove lettering and restore the background behind it.</p></div>
+      <nav class="erase-modes" aria-label="Text remover mode"><a class="secondary" aria-current="page" href="#erase">Image</a><a class="secondary" href="#video">Video</a></nav>
+      <div class="editor-grid">
+        <section class="surface edit-surface">
+          <div class="surface-toolbar">
+            <label class="secondary file-button">Add images<input id="er-files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+            <button class="text-button" id="er-sample">Try a sample</button>
+            <button class="secondary" id="er-clear" hidden>Clear image</button>
+            <label id="er-queue-label" hidden>Review image <select id="er-queue"></select></label>
+          </div>
+          <div class="drop-zone" id="er-drop">
+            <div id="er-empty"><h2>Drop one image or a carousel</h2><p>PNG, JPEG or WebP · up to 24 MP per image</p></div>
+            <div id="er-stage" hidden><canvas id="er-preview" aria-label="Image eraser preview"></canvas></div>
+          </div>
+          <div class="canvas-controls"><label data-er-manual><input type="checkbox" id="er-overlay" checked> Show mask</label>
+            <label id="er-compare-label" hidden>Original / result <input type="range" id="er-compare" min="0" max="100" value="100"></label>
+          </div>
+        </section>
+        <section class="surface inspector">
+          <h2>Remove text</h2>
+          <div class="segmented er-mode" id="er-mode" role="group" aria-label="Removal method">
+            <button data-er-mode="classic" aria-pressed="true">Traditional</button>
+            <button data-er-mode="ai" aria-pressed="false" disabled>AI</button>
+          </div>
+          <p class="er-hint" id="er-mode-hint"></p>
+          <fieldset id="er-settings" disabled>
+            <div id="er-manual" data-er-manual>
+              <button id="er-detect" class="secondary wide">Find text</button>
+              <label id="er-all-label" hidden><input type="checkbox" id="er-all" aria-controls="er-regions"> Select all</label>
+              <div id="er-regions" aria-label="Found text: tap a word to include or leave it out"></div>
+              <div class="segmented selection-tools" aria-label="Mask tool">
+                <button data-er-tool="box" aria-pressed="true">Search box</button><button data-er-tool="add">Add brush</button><button data-er-tool="protect">Erase brush</button>
+              </div>
+              <div class="er-brush"><label>Brush size <input id="er-size" type="range" min="2" max="100" value="16"></label><button class="text-button" id="er-undo">Undo brush</button></div>
+              <label>Method<select id="er-engine"><option value="photopea" disabled>Photopea · Chrome and internet required</option><option value="auto" selected>Automatic</option><option value="local">Local</option><option value="lama" disabled>LaMa · model required</option><option value="diffusion" disabled>Diffusion · model required</option></select></label>
+              <label>Scene behind the letters <input id="er-prompt" placeholder="Optional, e.g. a stormy sky" maxlength="600"></label>
+              <details><summary>Advanced</summary>
+                <label>OCR language<input id="er-lang" value="eng" maxlength="40"></label>
+                <label>Contrast threshold <input id="er-threshold" type="number" min="5" max="100" value="28"></label>
+                <label>Dilation radius (px) <input id="er-radius" type="number" min="1" max="8" value="4"></label>
+                <label><input id="er-use-ink" type="checkbox"> Match ink colour <input id="er-ink" type="color" value="#ffffff"></label>
+                <button id="er-rebuild" class="secondary">Rebuild active area mask</button>
+              </details>
+            </div>
+            <div id="er-ai" data-er-ai>
+              <div class="segmented selection-tools" role="group" aria-label="AI selection">
+                <button data-er-ai-tool="auto" aria-pressed="true">Automatic</button><button data-er-ai-tool="box" aria-pressed="false">Box</button><button data-er-ai-tool="brush" aria-pressed="false">Brush</button>
+              </div>
+              <p class="er-hint" id="er-ai-hint"></p>
+              <div class="er-brush" id="er-ai-marks" hidden><label id="er-ai-size-label">Brush size <input id="er-ai-size" type="range" min="4" max="140" value="30"></label><button class="text-button" id="er-ai-undo">Undo last mark</button></div>
+            </div>
+            <button class="primary wide" id="er-run">Remove selected text</button>
+            <button class="secondary wide" id="er-redo" data-er-manual>Redo active area</button>
+            <button class="secondary wide" id="er-batch" hidden>Process reviewed images</button>
+          </fieldset>
+          <p class="message" role="status" id="er-message">Choose an image to start.</p>
+          <button class="secondary wide" id="er-save" hidden>Download PNG</button>
+        </section>
+      </div>
+    </section>
+    <section id="video-workspace" data-page hidden>
+      <div class="intro tool-intro"><h1>Video Text Remover<span>.</span></h1><p>Mark the captions once. Every caption that shows in that spot is removed.</p></div>
+      <nav class="erase-modes" aria-label="Text remover mode"><a class="secondary" href="#erase">Image</a><a class="secondary" aria-current="page" href="#video">Video</a></nav>
+      <div class="editor-grid">
+        <section class="surface edit-surface">
+          <div class="surface-toolbar">
+            <label class="secondary file-button">Choose video<input id="vi-file" type="file" accept="video/mp4,video/quicktime,video/webm,.m4v"></label>
+            <button class="text-button" id="vi-clear" hidden>Clear video</button>
+          </div>
+          <div class="drop-zone" id="vi-drop">
+            <div id="vi-empty"><h2>Drop a video here</h2><p>MP4, MOV or WebM · up to 320 MB, 4K and 10 minutes</p></div>
+            <div id="vi-stage" hidden><video id="vi-source" playsinline preload="auto"></video><canvas id="vi-overlay" aria-label="Drag a box around a caption"></canvas></div>
+          </div>
+          <div id="vi-timeline" class="canvas-controls" hidden>
+            <button id="vi-play" class="secondary">Play</button><input id="vi-seek" type="range" step="0.001" min="0" value="0" aria-label="Video position"><output id="vi-clock"></output>
+          </div>
+          <div id="vi-result" hidden><h2>Cleaned video</h2><video id="vi-output" controls playsinline></video><a id="vi-download" class="secondary" download>Download MP4</a></div>
+        </section>
+        <section class="surface inspector">
+          <h2>Remove captions</h2>
+          <fieldset id="vi-settings" disabled>
+            <div id="vi-regions" aria-label="Caption boxes"></div>
+            <h3 class="er-step">Quality</h3>
+            <div class="segmented er-mode" id="vi-quality" aria-label="Quality">
+              <button data-vi-quality="fast" aria-pressed="false">Fast</button><button data-vi-quality="best" aria-pressed="true">Best</button>
+            </div>
+            <button class="primary wide" id="vi-render" disabled>Remove captions</button>
+          </fieldset>
+          <progress id="vi-progress" max="1" value="0" hidden></progress>
+          <button class="secondary wide" id="vi-stop" hidden>Stop</button>
+          <p class="message" id="vi-message" role="status">Choose a video to start.</p>
+        </section>
+      </div>
+    </section>
+    <section id="image-tool" data-page hidden>
+      <div class="intro tool-intro">
+        <h1 id="editor-title"></h1>
+        <p id="editor-subtitle"></p>
+      </div>
+      <div class="editor-grid">
+        <section class="surface edit-surface" aria-label="Image canvas">
+          <div class="surface-toolbar">
+            <label class="secondary file-button"><i data-icon="upload"></i><span id="upload-label">Upload image</span><input id="image-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <label id="channel-examples">Example <select id="channel-example"><option value="hindi">Hindi · Vegetable vendor</option><option value="tamil">Tamil · Twelve months</option><option value="bangla">Bangla · Akash</option><option value="malayalam">Malayalam · Letting go</option></select></label>
+            <button type="button" class="text-button" id="load-sample">Try a sample</button>
+            <span id="dimensions"></span>
+          </div>
+          <form id="cover-form">
+            <input id="cover-url" type="text" inputmode="url" aria-label="YouTube video link" placeholder="Paste a YouTube video link" maxlength="2048" required>
+            <button id="cover-fetch" class="secondary" type="submit">Load thumbnail</button>
+          </form>
+          <div class="drop-zone" id="drop-zone">
+            <div id="empty-canvas">
+              <span class="icon-tile"><i data-icon="image"></i></span>
+              <h2>Drop an image here</h2>
+              <p>PNG, JPEG or WebP · up to 30 MB and 24 MP</p>
+              <button type="button" class="primary" id="choose-image">Choose image</button>
+            </div>
+            <div id="stage" hidden>
+              <canvas id="image-canvas" aria-label="Image preview"></canvas>
+              <canvas id="overlay" aria-label="Draw selections over the source image"></canvas>
+            </div>
+          </div>
+          <div class="canvas-controls" id="canvas-controls" hidden>
+            <div class="segmented" aria-label="Preview view">
+              <button type="button" id="show-source" aria-pressed="true">Original</button>
+              <button type="button" id="show-result" aria-pressed="false" disabled>Result</button>
+            </div>
+            <span id="canvas-hint">Drag over text to select it.</span>
+          </div>
+        </section>
+        <aside class="surface inspector" aria-label="Image editing controls">
+          <div class="card-heading"><span class="icon-tile" id="inspector-icon"></span><h2 id="inspector-title">Text selections</h2></div>
+          <div class="segmented" id="redesign-mode" role="group" aria-label="Redesign method">
+            <button type="button" id="translation-mode" aria-pressed="true">AI translate</button>
+            <button type="button" id="manual-mode" aria-pressed="false">Manual</button>
+          </div>
+          <label id="target-label">Target language<select id="target-language"><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Malayalam</option><option>Marathi</option><option value="Bengali">Bangla</option></select></label>
+          <fieldset id="translation-controls">
+            <p class="engine-hint" id="translation-model"></p>
+            <p class="engine-hint">Vertex AI sees previews of the original and draft for translation and review. Framecraft edits the lettering locally.</p>
+            <button type="button" class="primary wide" id="translate" disabled>Translate to Hindi</button>
+            <div id="translation-lines"></div>
+            <button type="button" class="secondary wide" id="refit" hidden>Apply edits locally</button>
+          </fieldset>
+          <fieldset id="editor-controls" disabled>
+            <div class="detect-controls">
+              <label>OCR language<input id="ocr-language" value="eng" maxlength="45" spellcheck="false" title="Tesseract language code, for example eng or eng+hin"></label>
+              <label>Text layout<select id="grouping"><option value="headline">Channel headline</option><option value="line">Line</option><option value="word">Word</option></select></label>
+            </div>
+            <p id="channel-hint" class="engine-hint">Draw one box around the full headline, or detect its lines. Enter your translation in Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam or Bangla. Line breaks set the layout.</p>
+            <button type="button" class="secondary wide" id="detect"><i data-icon="scan"></i> Detect text</button>
+            <label class="secondary wide file-button" id="font-button" hidden><i data-icon="type"></i><span id="font-label">Import a matching font</span><input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" aria-label="Import a matching font"></label>
+            <div class="segmented selection-tools" aria-label="Selection tool">
+              <button type="button" data-tool="box" aria-pressed="true">Box</button>
+              <button type="button" data-tool="brush" aria-pressed="false">Brush</button>
+              <button type="button" data-tool="protect" aria-pressed="false">Protect</button>
+            </div>
+            <div class="mask-settings">
+              <label>Size <output id="brush-value" for="brush-size">24</output><input id="brush-size" type="range" min="4" max="180" value="24"></label>
+              <label>Padding <output id="padding-value" for="padding">5</output><input id="padding" type="range" min="0" max="45" value="5"></label>
+            </div>
+            <div class="region-head"><h3 id="region-label">Regions</h3><button type="button" id="clear" class="text-button">Clear</button><button type="button" id="undo-brush" class="text-button" disabled>Undo brush</button></div>
+            <p id="region-empty">Detect text or draw over it to create a selection.</p>
+            <div id="regions"></div>
+            <label class="engine-label" for="engine">Background restoration</label>
+            <select id="engine"><option value="local">Local · Edge-aware</option><option value="smooth">Local · Smooth fill</option><option value="cloud" id="cloud-option" disabled>AI Restore · Setup required</option></select>
+            <p id="engine-hint" class="engine-hint"></p>
+            <button type="button" class="primary wide" id="apply"></button>
+          </fieldset>
+          <p class="message" id="editor-message" role="status"></p>
+          <button type="button" class="secondary wide" id="export" disabled><i data-icon="download"></i> Download PNG</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

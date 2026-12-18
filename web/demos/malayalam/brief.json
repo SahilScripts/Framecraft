@@ -1,0 +1,37 @@
+{
+  "pair": 34,
+  "english": "FkOwRj2iZxQ",
+  "publishedTranslation": "ZSfsmEBZgCs",
+  "region": {
+    "x": 600,
+    "y": 94,
+    "w": 620,
+    "h": 346,
+    "replacement": "വിട്ടുകൊടുത്താൽ\nഎല്ലാം ശരിയാകുമോ?",
+    "emphasis": "വിട്ടുകൊടുത്താൽ",
+    "align": "right"
+  },
+  "layout": {
+    "box": [
+      600,
+      94,
+      620,
+      346
+    ],
+    "lines": [
+      "വിട്ടുകൊടുത്താൽ",
+      "എല്ലാം ശരിയാകുമോ?"
+    ],
+    "mobileInk": 15.5,
+    "main": [
+      254,
+      253,
+      254
+    ],
+    "accent": [
+      253,
+      237,
+      195
+    ]
+  }
+}

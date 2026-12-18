@@ -1,0 +1,38 @@
+{
+  "pair": 42,
+  "english": "ZtdNNvZGGco",
+  "publishedTranslation": "jmRr6xf6nqU",
+  "region": {
+    "x": 32,
+    "y": 72,
+    "w": 550,
+    "h": 460,
+    "replacement": "আকাশ\nসবচেয়ে রহস্যময়\nউপাদান",
+    "emphasis": "আকাশ",
+    "align": "left"
+  },
+  "layout": {
+    "box": [
+      32,
+      72,
+      550,
+      460
+    ],
+    "lines": [
+      "আকাশ",
+      "সবচেয়ে রহস্যময়",
+      "উপাদান"
+    ],
+    "mobileInk": 14.0,
+    "main": [
+      254,
+      253,
+      252
+    ],
+    "accent": [
+      255,
+      189,
+      56
+    ]
+  }
+}

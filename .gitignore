@@ -1,0 +1,16 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.DS_Store
+.eraser-venv/
+.eraser-models/
+
+.gallery/
+
+# Local study outputs, evaluation runs and artwork embedded in standalone experiments
+/thumbnail-study/
+/.agents/skills/*-workspace/
+/Photopea test/posters.json
+/visualizations/profile-grid-cover.html
